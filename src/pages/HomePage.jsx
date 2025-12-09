@@ -1,5 +1,6 @@
 import axios from "axios"
 import { useEffect, useState } from "react"
+import { Link } from "react-router-dom"
 
 function HomePage() {
 
@@ -29,6 +30,11 @@ function HomePage() {
                         <p>{characterObj.name}</p>
                         <p>Occupation: {characterObj.occupation}</p>
                         <p>Weapon: {characterObj.weapon}</p>
+
+                        <Link to={`/characters/${characterObj.id}`}>
+                            <button>More details</button>
+                        </Link>
+
                     </div>
                 )
             })}
